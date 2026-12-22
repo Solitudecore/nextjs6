@@ -1,0 +1,135 @@
+@import "tailwindcss";
+body {
+    background: #060d1b;
+    color: #f1f6ff;
+    font-family: Arial, sans-serif;
+}
+.wrap {
+    width: min(92%, 1190px);
+    margin: auto;
+}
+nav a {
+    padding: 23px 0;
+    color: #a2b3cb;
+    font-size: 14px;
+    border-bottom: 2px solid transparent;
+}
+nav a[aria-current] {
+    color: #62deff;
+    border-color: #39cfff;
+}
+a:hover,
+button:hover {
+    filter: brightness(1.25);
+    color: #67e8f9;
+}
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.13;
+}
+h2 {
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+h3 {
+    font-size: 18px;
+}
+p,
+small {
+    color: #9fb1cb;
+}
+.panel,
+input,
+select {
+    background: #0d192c;
+    border: 1px solid #20314b;
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+}
+.hero {
+    background:
+        linear-gradient(90deg, #081325 0%, transparent 75%),
+        url(/Mars.webp) center 36% / cover;
+    border: 1px solid #273952;
+    border-radius: 22px;
+    padding: clamp(24px, 4vw, 54px);
+}
+.label {
+    font: bold 12px monospace;
+    color: #59dfff;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.btn,
+button {
+    display: inline-block;
+    cursor: pointer;
+    background: #58dcff;
+    padding: 11px 18px;
+    border-radius: 9px;
+    color: #041426;
+    font-size: 14px;
+    font-weight: bold;
+}
+.btn:hover,
+button:hover {
+    color: #041426;
+}
+.more {
+    color: #63deff;
+    font-size: 14px;
+    font-weight: 600;
+}
+.cards {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+.badge {
+    font-size: 12px;
+    color: #57edc4;
+    background: #103036;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+.Upcoming {
+    color: #7cdcff;
+    background: #123155;
+}
+.Completed,
+.Offline {
+    color: #c4cce1;
+    background: #293549;
+}
+progress {
+    width: 100%;
+    height: 6px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #21334c;
+}
+progress::-webkit-progress-bar {
+    background: #21334c;
+}
+progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #347aff, #55eaff);
+}
+@media (max-width: 740px) {
+    .hero {
+        background-position: 65% center;
+        box-shadow: inset 0 0 0 500px #02091855;
+    }
+    nav a {
+        padding: 10px 0;
+    }
+    .wrap {
+        width: 92%;
+    }
+}
