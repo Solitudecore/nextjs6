@@ -6,7 +6,32 @@ import SectionSkeleton from "./_components/SectionSkeleton";
 import ActiveMissions from "./_components/ActiveMissions";
 import Astronauts from "./_components/Astronauts";
 import SatelliteInfo from "./_components/SatelliteInfo";
+import Asteroids from "./_components/Asteroids";
 import Telemetry from "./_components/Telemetry";
+
+interface HomeSectionProps {
+    title: string;
+    href: string;
+    rows: number;
+    children: React.ReactNode;
+}
+
+function HomeSection({ title, href, rows, children }: HomeSectionProps) {
+    return (
+        <section>
+            <div className="flex flex-wrap items-baseline justify-between">
+                <h2>{title}</h2>
+                <Link className="more" href={href}>
+                    {href.startsWith("https:") ? "NASA NeoWs ↗" : "View all →"}
+                </Link>
+            </div>
+            <Suspense fallback={<SectionSkeleton rows={rows} />}>
+                {children}
+            </Suspense>
+        </section>
+    );
+}
+
 export default async function HomePage() {
     const { missions } = await getMissions();
     const featured = missions[0];
@@ -28,50 +53,29 @@ export default async function HomePage() {
                 </div>
             </section>
             <Statistics />
-            <section>
-                <div className="flex justify-between items-baseline">
-                    <h2>Active missions</h2>
-                    <Link className="more" href="/missions">
-                        View all →
-                    </Link>
-                </div>
-                <Suspense fallback={<SectionSkeleton rows={4} />}>
-                    <ActiveMissions />
-                </Suspense>
-            </section>
-            <section>
-                <div className="flex justify-between items-baseline">
-                    <h2>Astronauts</h2>
-                    <Link className="more" href="/astronauts">
-                        View all →
-                    </Link>
-                </div>
-                <Suspense fallback={<SectionSkeleton rows={3} />}>
-                    <Astronauts />
-                </Suspense>
-            </section>
-            <section>
-                <div className="flex justify-between items-baseline">
-                    <h2>Satellite status</h2>
-                    <Link className="more" href="/satellites">
-                        View all →
-                    </Link>
-                </div>
-                <Suspense fallback={<SectionSkeleton rows={4} />}>
-                    <SatelliteInfo />
-                </Suspense>
-            </section>
-            <section>
-                <div className="flex justify-between items-baseline">
-                    <h2>Simulated telemetry</h2>
-                    <Link className="more" href="/dashboard/telemetry">
-                        View all →
-                    </Link>
-                </div>
-                <Suspense fallback={<SectionSkeleton rows={4} />}>
-                    <Telemetry />
-                </Suspense>
-            </section>
+            <HomeSection
+                title="Near-Earth asteroids"
+                href="https://api.nasa.gov/"
+                rows={4}
+            >
+                <Asteroids />
+            </HomeSection>
+            <HomeSection title="Active missions" href="/missions" rows={4}>
+                <ActiveMissions />
+            </HomeSection>
+            <HomeSection title="Astronauts" href="/astronauts" rows={3}>
+                <Astronauts />
+            </HomeSection>
+            <HomeSection title="Satellite status" href="/satellites" rows={4}>
+                <SatelliteInfo />
+            </HomeSection>
+            <HomeSection
+                title="Simulated telemetry"
+                href="/dashboard/telemetry"
+                rows={4}
+            >
+                <Telemetry />
+            </HomeSection>
             <section>
                 <h2>
                     <Link href="/missions">Upcoming launches →</Link>

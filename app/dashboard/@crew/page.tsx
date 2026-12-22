@@ -1,10 +1,14 @@
+import { Suspense } from "react";
 import Astronauts from "@/app/_components/Astronauts";
+import SectionSkeleton from "@/app/_components/SectionSkeleton";
 
-export default async function AstronautsPage() {
+export default function AstronautsPage() {
     return (
         <>
-            <h2 className="capitalize">crew</h2>
-            <Astronauts />
+            <h2>Crew</h2>
+            <Suspense fallback={<SectionSkeleton />}>
+                <Astronauts />
+            </Suspense>
         </>
     );
 }

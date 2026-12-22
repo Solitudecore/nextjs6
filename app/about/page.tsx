@@ -5,7 +5,8 @@ export default function AboutPage() {
             <p>
                 SpaceTrack brings launch schedules, crew profiles and satellite
                 status into one mission control center. All missions and sensor
-                readings are simulated.
+                readings are simulated. The asteroid panel uses NASA’s NeoWs
+                feed for the current UTC date.
             </p>
             <p>
                 The catalog is cached. Live panels stream independently so you

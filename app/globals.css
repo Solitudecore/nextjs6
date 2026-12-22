@@ -129,7 +129,5 @@ progress::-webkit-progress-value {
     nav a {
         padding: 10px 0;
     }
-    .wrap {
-        width: 92%;
-    }
+
 }

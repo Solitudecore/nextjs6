@@ -5,6 +5,12 @@ import type { Mission } from "@/lib/data";
 import Profiles from "@/app/_components/Profiles";
 import MissionCard from "@/app/_components/MissionCard";
 import SectionSkeleton from "@/app/_components/SectionSkeleton";
+
+export async function generateStaticParams() {
+    const { missions } = await getMissions();
+    return missions.map(({ id }) => ({ id: String(id) }));
+}
+
 async function Crew({ mission }: { mission: Mission }) {
     await delay(800);
     const people = await getAstronauts();
@@ -12,6 +18,7 @@ async function Crew({ mission }: { mission: Mission }) {
         <Profiles items={people.filter((p) => mission.crew.includes(p.id))} />
     );
 }
+
 async function Updates({ mission }: { mission: Mission }) {
     await delay(1500);
     return (
@@ -31,6 +38,7 @@ async function Updates({ mission }: { mission: Mission }) {
         </div>
     );
 }
+
 async function Related({ mission }: { mission: Mission }) {
     await delay(2200);
     const { missions } = await getMissions();
@@ -50,11 +58,20 @@ async function Related({ mission }: { mission: Mission }) {
         </div>
     );
 }
-export default async function MissionPage({
-    params,
-}: {
+
+interface MissionPageProps {
     params: Promise<{ id: string }>;
-}) {
+}
+
+export default function MissionPage({ params }: MissionPageProps) {
+    return (
+        <Suspense fallback={<SectionSkeleton rows={1} />}>
+            <MissionDetails params={params} />
+        </Suspense>
+    );
+}
+
+async function MissionDetails({ params }: MissionPageProps) {
     const { id } = await params;
     const { missions } = await getMissions();
     const mission = missions.find((m) => String(m.id) === id);
