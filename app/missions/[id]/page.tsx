@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { delay, getMissions, getAstronauts } from "@/lib/streaming-data";
+import { delay, getMission, getMissions, getAstronauts } from "@/lib/streaming-data";
 import type { Mission } from "@/lib/data";
 import Profiles from "@/app/_components/Profiles";
 import MissionCard from "@/app/_components/MissionCard";
@@ -73,8 +73,9 @@ export default function MissionPage({ params }: MissionPageProps) {
 
 async function MissionDetails({ params }: MissionPageProps) {
     const { id } = await params;
-    const { missions } = await getMissions();
-    const mission = missions.find((m) => String(m.id) === id);
+    const missionId = Number(id);
+    if (!Number.isSafeInteger(missionId) || String(missionId) !== id) notFound();
+    const mission = await getMission(missionId);
     if (!mission) notFound();
     return (
         <>

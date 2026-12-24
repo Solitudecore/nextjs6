@@ -1,22 +1,23 @@
-import { DatabaseSync } from "node:sqlite";
+import "server-only";
+import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import type { Mission, Astronaut, Satellite } from "./data";
 
 const db = new DatabaseSync("database/spacetrack.sqlite", { readOnly: true });
 
-export function readMissions(): Mission[] {
-    const rows = db
-        .prepare(
-            `
-        SELECT missions.*, json_group_array(astronaut_id) FILTER (WHERE astronaut_id IS NOT NULL) AS crew
-        FROM missions
-        LEFT JOIN mission_crew ON missions.id = mission_crew.mission_id
-        GROUP BY missions.id
-        ORDER BY missions.id
-    `,
-        )
-        .all();
+const missionQuery = `
+    SELECT missions.*, (
+        SELECT json_group_array(astronaut_id)
+        FROM mission_crew
+        WHERE mission_id = missions.id
+    ) AS crew
+    FROM missions
+`;
 
-    return rows.map((row) => ({
+const allMissions = db.prepare(missionQuery + " ORDER BY id");
+const missionById = db.prepare(missionQuery + " WHERE id = ?");
+
+function toMission(row: Record<string, SQLOutputValue>): Mission {
+    return {
         id: Number(row.id),
         name: String(row.name),
         destination: String(row.destination),
@@ -26,7 +27,16 @@ export function readMissions(): Mission[] {
         ship: String(row.ship),
         description: String(row.description),
         crew: JSON.parse(String(row.crew)),
-    }));
+    };
+}
+
+export function readMissions(): Mission[] {
+    return allMissions.all().map(toMission);
+}
+
+export function readMission(id: number): Mission | null {
+    const row = missionById.get(id);
+    return row ? toMission(row) : null;
 }
 
 export function readAstronauts(): Astronaut[] {

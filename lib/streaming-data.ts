@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { cacheLife, cacheTag } from "next/cache";
-import { readMissions, readAstronauts, readSatellites } from "./database";
+import { readMission, readMissions, readAstronauts, readSatellites } from "./database";
 export async function delay(ms: number) {
     await connection();
     await new Promise((resolve) => setTimeout(resolve, ms));
@@ -11,6 +11,14 @@ export async function getMissions() {
     cacheTag("missions");
     return { missions: readMissions(), updatedAt: new Date().toISOString() };
 }
+
+export async function getMission(id: number) {
+    "use cache";
+    cacheLife("hours");
+    cacheTag("missions");
+    return readMission(id);
+}
+
 export async function getAstronauts() {
     "use cache";
     cacheLife("days");

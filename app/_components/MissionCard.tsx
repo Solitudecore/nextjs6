@@ -12,7 +12,9 @@ export default function MissionCard({ mission: m }: { mission: Mission }) {
             <div className="space-y-3 p-5">
                 <div className="flex items-center justify-between">
                     <h3>{m.name}</h3>
-                    <span className={"badge " + m.status}>● {m.status}</span>
+                    {m.status !== "Active" && (
+                        <span className={"badge " + m.status}>● {m.status}</span>
+                    )}
                 </div>
                 <p className="text-sm">
                     {m.destination} · {m.date}

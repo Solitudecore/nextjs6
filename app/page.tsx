@@ -49,7 +49,9 @@ export default async function HomePage() {
                     <Link className="btn" href={"/missions/" + featured.id}>
                         View mission ↗
                     </Link>
-                    <span className="badge">● {featured.status}</span>
+                    {featured.status !== "Active" && (
+                        <span className={"badge " + featured.status}>● {featured.status}</span>
+                    )}
                 </div>
             </section>
             <Statistics />
